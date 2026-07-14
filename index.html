@@ -5,20 +5,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOR ROSE 💌</title>
 <style>
-body{margin:0;font-family:Georgia,serif;background:linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff8fc);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;position:relative}
-body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1px);background-size:40px 40px}
-.envelope{width:340px;height:220px;background:linear-gradient(#fffafc,#ffe6ef);border:2px solid #f5a8bf;border-radius:16px;position:relative;display:flex;justify-content:center;align-items:center;cursor:pointer;overflow:hidden;box-shadow:0 20px 45px rgba(0,0,0,.25);transition:.4s}
-.envelope:hover{transform:scale(1.04)}
-.flap{position:absolute;top:0;left:0;width:100%;height:120px;background:linear-gradient(#ffb6c9,#f37a9d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:1s;z-index:2}
-.envelope:after{content:"❤";position:absolute;width:70px;height:70px;border-radius:50%;background:#d72660;color:#fff;display:flex;justify-content:center;align-items:center;font-size:30px;z-index:3}
-.click-text{position:absolute;bottom:15px;color:#b03060;font-weight:bold}
-.letter{display:none;width:90%;max-width:900px;height:80vh;background:#fffdf9;padding:40px;box-sizing:border-box;border-radius:20px;overflow-y:auto;border:2px solid #f7bfd2;box-shadow:0 25px 60px rgba(0,0,0,.3)}
-.letter h1{text-align:center;color:#c2185b}
-.letter p{font-size:20px;line-height:1.8}
-.letter::-webkit-scrollbar{width:10px}.letter::-webkit-scrollbar-thumb{background:#d72660;border-radius:10px}.letter::-webkit-scrollbar-track{background:#ffe6ef}
-.hearts,.roses{position:fixed;inset:0;pointer-events:none}
-.hearts span,.roses span{position:absolute;bottom:-40px;animation:float linear forwards}
-@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+body{
+    margin:0;
+    font-family:Georgia,serif;
+    background:linear-gradient(135deg,#ffd6e8,#ffe9f3,#fff8fc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    position:relative;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+}
+
+.envelope{
+    width:340px;
+    height:220px;
+    background:linear-gradient(#fffafc,#ffe6ef);
+    border:2px solid #f5a8bf;
+    border-radius:16px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+    transition:.4s;
+}
+
+.envelope:hover{
+    transform:scale(1.04);
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:120px;
+    background:linear-gradient(#ffb6c9,#f37a9d);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:transform 1s ease;
+    z-index:2;
+}
+
+.envelope:after{
+    content:"❤";
+    position:absolute;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#d72660;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    z-index:3;
+}
+
+.click-text{
+    position:absolute;
+    bottom:15px;
+    color:#b03060;
+    font-weight:bold;
+}
+
+/* ===== FIXED LETTER ===== */
+.letter{
+    display:none;
+    position:fixed;
+    top:5%;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    max-width:900px;
+    height:90vh;
+    background:#fffdf9;
+    padding:30px;
+    box-sizing:border-box;
+    border-radius:20px;
+    border:2px solid #f7bfd2;
+    box-shadow:0 25px 60px rgba(0,0,0,.3);
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    z-index:999;
+}
+
+.letter h1{
+    text-align:center;
+    color:#c2185b;
+}
+
+.letter p{
+    font-size:20px;
+    line-height:1.8;
+}
+
+.letter::-webkit-scrollbar{
+    width:10px;
+}
+
+.letter::-webkit-scrollbar-thumb{
+    background:#d72660;
+    border-radius:10px;
+}
+
+.letter::-webkit-scrollbar-track{
+    background:#ffe6ef;
+}
+
+.hearts,
+.roses{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+}
+
+.hearts span,
+.roses span{
+    position:absolute;
+    bottom:-40px;
+    animation:float linear forwards;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===== MOBILE FIX ===== */
+@media (max-width:600px){
+
+    .letter{
+        width:96%;
+        height:92vh;
+        padding:20px;
+    }
+
+    .letter h1{
+        font-size:28px;
+    }
+
+    .letter p{
+        font-size:18px;
+        line-height:1.7;
+    }
+
+    .envelope{
+        width:300px;
+        height:200px;
+    }
+
+}
 </style>
 </head>
 <body>
